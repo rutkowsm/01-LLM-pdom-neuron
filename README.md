@@ -1,33 +1,32 @@
 # Schemat neuronu – ocena oferty pracy
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 12, "rankSpacing": 24, "curve": "linear", "padding": 5}, "themeVariables": {"fontSize": "13px"}}}%%
-flowchart TB
+flowchart LR
     subgraph W["Wynagrodzenie brutto"]
-        direction LR
-        X1["X₁: &lt; 8 000 zł<br/>w = −5"]
-        X2["X₂: &lt; 12 000 zł<br/>w = −2"]
-        X3["X₃: ≥ 18 000 zł<br/>w = +1"]
-        X4["X₄: &gt; 25 000 zł<br/>w = +3"]
-        X5["X₅: &gt; 50 000 zł<br/>w = +5"]
+        direction TB
+        X1["X₁: &lt; 8 000 zł | w = −5"]
+        X2["X₂: &lt; 12 000 zł | w = −2"]
+        X3["X₃: ≥ 18 000 zł | w = +1"]
+        X4["X₄: &gt; 25 000 zł | w = +3"]
+        X5["X₅: &gt; 50 000 zł | w = +5"]
     end
     subgraph D["Czas dojazdu w jedną stronę"]
-        direction LR
-        X6["X₆: &gt; 90 min<br/>w = −5"]
-        X7["X₇: &gt; 60 min<br/>w = −2"]
-        X8["X₈: ≤ 30 min<br/>w = +1"]
-        X9["X₉: ≤ 15 min<br/>w = +2"]
-        X10["X₁₀: Praca zdalna<br/>w = +3"]
+        direction TB
+        X6["X₆: &gt; 90 min | w = −5"]
+        X7["X₇: &gt; 60 min | w = −2"]
+        X8["X₈: ≤ 30 min | w = +1"]
+        X9["X₉: ≤ 15 min | w = +2"]
+        X10["X₁₀: Praca zdalna | w = +3"]
     end
     subgraph F["Satysfakcja z pracy (Fun)"]
-        direction LR
-        X11["X₁₁: &lt; 2/10<br/>w = −5"]
-        X12["X₁₂: &lt; 4/10<br/>w = −2"]
-        X13["X₁₃: ≥ 6/10<br/>w = +1"]
-        X14["X₁₄: ≥ 8/10<br/>w = +3"]
-        X15["X₁₅: = 10/10<br/>w = +5"]
+        direction TB
+        X11["X₁₁: &lt; 2/10 | w = −5"]
+        X12["X₁₂: &lt; 4/10 | w = −2"]
+        X13["X₁₃: ≥ 6/10 | w = +1"]
+        X14["X₁₄: ≥ 8/10 | w = +3"]
+        X15["X₁₅: = 10/10 | w = +5"]
     end
-    N(("Ciało neuronu<br/>S = Σ xᵢwᵢ<br/>i = 1…15<br/>xᵢ ∈ {0, 1}"))
+    N(("Ciało neuronu<br/>S = Σ xᵢwᵢ<br/>i = 1…15"))
     A{"Próg aktywacji<br/>S ≥ 5?"}
     Y1["y = 1<br/>Przyjmij ofertę"]
     Y0["y = 0<br/>Odrzuć ofertę"]
